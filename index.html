@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres salir conmigo? 💖</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe0ec 0%, #fff5f7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+        }
+
+        /* Animación de corazones que caen */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: -10px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Contenedor principal */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 15px 60px rgba(255, 105, 180, 0.2);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            animation: slideIn 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PASO 1 */
+        .step-1 {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .heading {
+            font-size: 2rem;
+            color: #ff69b4;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(255, 105, 180, 0.1);
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 30px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.15);
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Botones */
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 100px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            z-index: 12;
+        }
+
+        #yesBtn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        #yesBtn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background: #e8c5d8;
+            color: #666;
+            position: absolute;
+            z-index: 11;
+            transition: all 0.2s ease;
+        }
+
+        #noBtn:hover {
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+        }
+
+        /* PASO 2 */
+        .step-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .success-text {
+            font-size: 1.8rem;
+            color: #ff1493;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .message-text {
+            font-size: 1rem;
+            color: #d946a6;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff69b4;
+            animation: pulse 1.4s infinite;
+            margin: 0 3px;
+        }
+
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pulse {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+
+        /* Confeti */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s ease-in forwards;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Media queries para responsividad */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                border-radius: 30px;
+            }
+            .heading { font-size: 1.5rem; }
+            .success-text { font-size: 1.4rem; }
+            .message-text { font-size: 0.95rem; }
+            button {
+                padding: 12px 30px;
+                font-size: 1rem;
+                min-width: 90px;
+            }
+            .gif-container {
+                max-height: 220px;
+                border-radius: 25px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container { padding: 25px 15px; }
+            .heading { font-size: 1.3rem; }
+            button {
+                padding: 10px 25px;
+                font-size: 0.95rem;
+                min-width: 80px;
+            }
+            .buttons-container { gap: 10px; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step1" class="step-1">
+            <h1 class="heading">¿Quieres salir conmigo? 💖</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW9pZ3g0Y2ZndDJ0Y294ZmdidXpxY3g0Ym95b3N6cXNidXN4czZpdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Gatito adorable pidiendo" />
+            </div>
+            <div class="buttons-container" id="btnContainer">
+                <button id="yesBtn" aria-label="Aceptar - Sí">SÍ</button>
+                <button id="noBtn" aria-label="Rechazar - No">NO</button>
+            </div>
+        </div>
+
+        <div id="step2" class="step-2 hidden" aria-live="polite">
+            <h1 class="success-text" tabindex="-1">¡Sabía que dirías que sí! 😻</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6ZnN5b3Y4YW9pZndpMWh5bnVpY3I0MXR3bXU4N3V6bHd3MmZ0dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/G96fZm331zeJM7REw7/giphy.gif" alt="Gatos felices bailando" />
+            </div>
+            <p class="message-text">
+                ¡Prepárate para nuestra cita! Te escribo en un momento
+                <span class="loading-dots" aria-hidden="true">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- ANIMACIÓN DE CORAZONES QUE CAEN EN EL FONDO ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            // Elegir un icono de corazón al azar
+            const heartTypes = ['💖', '💗', '❤️', '🌸', '✨'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Posición horizontal aleatoria
+            heart.style.left = Math.random() * 100 + "vw";
+            // Duración aleatoria de caída (de 3 a 6 segundos)
+            const duration = Math.random() * 3 + 3;
+            heart.style.animationDuration = duration + "s";
+            // Tamaño aleatorio
+            heart.style.fontSize = Math.random() * 1 + 1 + "rem";
+
+            document.body.appendChild(heart);
+
+            // Eliminar el corazón al terminar la animación
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+        // Generar un corazón cada 400ms
+        setInterval(createHeart, 400);
+
+        // --- LÓGICA DE BOTONES ---
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const btnContainer = document.getElementById('btnContainer');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+
+        let yesScale = 1;
+
+        function moveNoButton() {
+            // Obtener dimensiones del contenedor y del botón
+            const containerRect = btnContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Rango máximo seguro para moverse dentro del contenedor/pantalla
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = 150; // permite moverse arriba/abajo un poco
+
+            // Coordenadas aleatorias nuevas
+            let randomX = Math.floor(Math.random() * maxX);
+            let randomY = Math.floor((Math.random() - 0.5) * maxY);
+
+            // Aplicar nuevas posiciones
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Hacer que el botón "SÍ" crezca con cada evasión
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // Responder a mouse (escritorio) y touch (móvil)
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evitar el comportamiento por defecto en móviles
+            moveNoButton();
+        });
+
+        // Clic en SÍ -> mostrar paso 2 y lanzar confeti
+        yesBtn.addEventListener('click', () => {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            // Mover el foco al encabezado del paso 2 para accesibilidad
+            const heading = step2.querySelector('.success-text');
+            if (heading) heading.focus({preventScroll: true});
+            startConfetti();
+        });
+
+        // --- ANIMACIÓN DE CONFETI AL HACER CLIC EN "SÍ" ---
+        function startConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#ffb3d9', '#fff', '#ffd700'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.opacity = Math.random();
+                    confetti.style.width = Math.random() * 8 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
